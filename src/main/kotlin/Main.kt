@@ -9,6 +9,7 @@ fun main() {
     val windowsSize = inputWindowSize()
     if (choose==1) {pencilJumpers(windowsSize)}
         else if (choose==2) oneBrickPartitionJumpers(windowsSize)
+        else if (choose==3) OneBrickLoadBearingWalls(windowsSize)
     }
 }
 
@@ -76,5 +77,25 @@ fun oneBrickPartitionJumpers (windowSize: Int) {
     println(""""******* Р Е З У Л Ь Т А Т ******
         |Необходимы две перемычки $jumperMark
         |*********************************""".trimMargin())
+}
+
+// Класс для несущих стен 0,25 м
+class OneBrickLoadBearingWalls(windowSize: Int){
+//    init {
+//    var jumperMark: String = ""
+//    when (windowSize) {
+//        in 0..630 -> jumperMark = "1ПБ 10-1п или 8ПБ 10-1п"
+//        in 631..890 -> jumperMark = "1ПБ 13-1п или 8ПБ 13-1п"
+//        in 891..1150 -> jumperMark = "1ПБ 16-2п или 8ПБ 16-2п"
+//        in 1151..1280 -> jumperMark = "8ПБ 17-2п или 2ПБ 17-2п"
+//        in 1281..1540 -> jumperMark = "8ПБ 19-3п или 2ПБ 19-3п"
+//        in 1541..1800 -> jumperMark = "2ПБ 22-3п"
+//        in 1801..2060 -> jumperMark = "2ПБ 25-3п"
+//        else -> jumperMark = "ОШИБКА,  попробуйте выбрать перемычку вручную"
+//    }
+//    println(""""******* Р Е З У Л Ь Т А Т ******
+//        |Необходима одна перемычка  $jumperMark
+//        |*********************************""".trimMargin())
+//}
 }
 
