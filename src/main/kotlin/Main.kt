@@ -10,6 +10,7 @@ fun main() {
     if (choose==1) {pencilJumpers(windowsSize)}
         else if (choose==2) oneBrickPartitionJumpers(windowsSize)
         else if (choose==3) OneBrickLoadBearingWalls(windowsSize)
+        else if (choose==4) OneAndHalfBrickLoadBearingWalls(windowsSize)
     }
 }
 
@@ -97,8 +98,38 @@ class OneBrickLoadBearingWalls(windowSize: Int){
         else -> jumperMark = "ОШИБКА,  для этого проема подбери ПРОГОНЫ вручную"
     }
     println(""""******* Р Е З У Л Ь Т А Т ******
-        |Необходима одна перемычка  $jumperMark
+        |Необходимы перемычки  $jumperMark
         |*********************************""".trimMargin())
 }
+}
+
+// Класс для несущих стен 0,38 м
+class OneAndHalfBrickLoadBearingWalls(windowSize: Int){
+    init {
+        var jumperMark: String = ""
+        when (windowSize) {
+            in 0..790 -> jumperMark = "9ПБ(3ПБ) 13-37п по 2 шт и 2ПБ 13-1п"
+            in 791..1000 -> jumperMark = "9ПБ(3ПБ) 16-37п по 2 шт и 2ПБ 16-2п"
+            in 1001..1310 -> jumperMark = "9ПБ(3ПБ) 18-37п по 2 шт и 2ПБ 17-2п или 1 перемычку 3ПП 18-71п"
+            in 1311..1570 -> jumperMark = "3ПП 21-71п"
+            in 1571..2220 -> jumperMark = "3ПП 27-71п или 2прогона ПРГ28.1,3-4т с перемычкой 9ПБ 27-8п"
+            in 2221..2480 -> jumperMark = "3ПП 30-71п или 2 прогона ПРГ30.1,4-4т с перемычкой 9ПБ 30-4п"
+            in 2481..2580 -> jumperMark = "2 прогона ПРГ31.1,4-4т с перемычкой 9ПБ 30-4п"
+            in 2581..2680 -> jumperMark = "2 прогона ПРГ32.1,4-4т с перемычкой 3ПБ 34-4п"
+            in 2681..2780 -> jumperMark = "2 прогона ПРГ33.1,4-4т с перемычкой 3ПБ 34-4п"
+            in 2781..2880 -> jumperMark = "2 прогона ПРГ34.1,4-4т с перемычкой 3ПБ 34-4п"
+            in 2881..2980 -> jumperMark = "2 прогона ПРГ35.1,4-4т с перемычкой 3ПБ 34-4п"
+            in 2981..3080 -> jumperMark = "2 прогона ПРГ36.1,4-4т с перемычкой 3ПБ 36-4п"
+            in 3081..3180 -> jumperMark = "2 прогона ПРГ37.2,5-4т с перемычкой 3ПБ 36-4п"
+            in 3181..3280 -> jumperMark = "2 прогона ПРГ38.2,5-4т с перемычкой 3ПБ 36-4п"
+            in 3281..3380 -> jumperMark = "2 прогона ПРГ39.2,5-4т с перемычкой 3ПБ 39-8п"
+            in 3381..3480 -> jumperMark = "2 прогона ПРГ40.2,5-4т с перемычкой 3ПБ 39-8п"
+            in 3481..3580 -> jumperMark = "2 прогона ПРГ41.2,5-4т с перемычкой 3ПБ 39-8п"
+            else -> jumperMark = "ОШИБКА,  для этого проема подбери ПРОГОНЫ вручную"
+        }
+        println(""""******* Р Е З У Л Ь Т А Т ******
+        |Необходимы перемычки  $jumperMark
+        |*********************************""".trimMargin())
+    }
 }
 
