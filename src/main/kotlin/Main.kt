@@ -81,21 +81,24 @@ fun oneBrickPartitionJumpers (windowSize: Int) {
 
 // Класс для несущих стен 0,25 м
 class OneBrickLoadBearingWalls(windowSize: Int){
-//    init {
-//    var jumperMark: String = ""
-//    when (windowSize) {
-//        in 0..630 -> jumperMark = "1ПБ 10-1п или 8ПБ 10-1п"
-//        in 631..890 -> jumperMark = "1ПБ 13-1п или 8ПБ 13-1п"
-//        in 891..1150 -> jumperMark = "1ПБ 16-2п или 8ПБ 16-2п"
-//        in 1151..1280 -> jumperMark = "8ПБ 17-2п или 2ПБ 17-2п"
-//        in 1281..1540 -> jumperMark = "8ПБ 19-3п или 2ПБ 19-3п"
-//        in 1541..1800 -> jumperMark = "2ПБ 22-3п"
-//        in 1801..2060 -> jumperMark = "2ПБ 25-3п"
-//        else -> jumperMark = "ОШИБКА,  попробуйте выбрать перемычку вручную"
-//    }
-//    println(""""******* Р Е З У Л Ь Т А Т ******
-//        |Необходима одна перемычка  $jumperMark
-//        |*********************************""".trimMargin())
-//}
+    init {
+    var jumperMark: String = ""
+    when (windowSize) {
+        in 0..790 -> jumperMark = "9ПБ(3ПБ) 13-37п по 2 шт"
+        in 791..1000 -> jumperMark = "9ПБ(3ПБ) 16-37п по 2 шт"
+        in 1001..1310 -> jumperMark = "9ПБ(3ПБ) 18-37п по 2 шт или 10ПБ(5ПБ) 18-27п - 1шт"
+        in 1311..1570 -> jumperMark = "10ПБ(5ПБ) 21-27п"
+        in 1571..1960 -> jumperMark = "10ПБ(5ПБ) 25-37п"
+        in 1961..2220 -> jumperMark = "10ПБ(5ПБ) 27-37п"
+        in 2221..2480 -> jumperMark = "5ПБ 30-37п"
+        in 2481..2610 -> jumperMark = "5ПБ 31-27п"
+        in 2611..2870 -> jumperMark = "5ПБ 34-20п"
+        in 2871..3130 -> jumperMark = "5ПБ 36-20п"
+        else -> jumperMark = "ОШИБКА,  для этого проема подбери ПРОГОНЫ вручную"
+    }
+    println(""""******* Р Е З У Л Ь Т А Т ******
+        |Необходима одна перемычка  $jumperMark
+        |*********************************""".trimMargin())
+}
 }
 
