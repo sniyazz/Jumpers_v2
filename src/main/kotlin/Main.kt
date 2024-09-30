@@ -4,7 +4,7 @@ import java.util.Scanner
 
 fun main() {
     while(true){
-    chooseOpeningType()
+        initChoose()
     val choose = input()
     val windowsSize = inputWindowSize()
     if (choose==1) {pencilJumpers(windowsSize)}
@@ -12,27 +12,42 @@ fun main() {
         else if (choose==3) OneBrickLoadBearingWalls(windowsSize)
         else if (choose==4) OneAndHalfBrickLoadBearingWalls(windowsSize)
         else if (choose==5) FasingMansoryWithBackfillMansory(windowsSize)
+        else if (choose==6) FacingMansoryWithLoadBearingWalls(windowsSize)
+        else println("Ты выбрал неверную категорию!")
     }
 }
 
-fun chooseOpeningType() {
-    println("""
-        |Выбери тип проема:
-        |  1. Проем в 0,5 кирпича ПЕРЕГОРОДКИ
-        |  2. Проем в 1 кирпич НЕ НЕСУЩИЕ перегородки
-        |  3. Проем в 1 кирпич ***НЕСУЩИЕ*** перегородки
-        |  4. Проем в 0,38 в полтора кирпича ***НЕСУЩИЕ*** перегородки
-        |  5. Стена 0,25  с ОБЛИЦОВКОЙ НЕ НЕСУЩАЯ
-        |  6. Стена 0,25 с облицовкой ***НЕСУЩАЯ***
-        |  
-    """.trimMargin())
+class chooseOpeningType() {
+    val one = "1. Проем в 0,5 кирпича ПЕРЕГОРОДКИ"
+    val two = "2. Проем в 1 кирпич НЕ НЕСУЩИЕ перегородки"
+    val three = "3. Проем в 1 кирпич ***НЕСУЩИЕ*** перегородки"
+    val four = "4. Проем в 0,38 в полтора кирпича ***НЕСУЩИЕ*** перегородки"
+    val five = "5. Стена 0,25  с ОБЛИЦОВКОЙ НЕ НЕСУЩАЯ"
+    val six = "6. Стена 0,25 с облицовкой ***НЕСУЩАЯ***"
+}
+class initChoose(){
+    init {
+       val numbers = listOf<String>(chooseOpeningType().one, chooseOpeningType().two, chooseOpeningType().three,
+           chooseOpeningType().four, chooseOpeningType().five, chooseOpeningType().six)
+        for (i in numbers){
+        println(i)}
+}
 }
 fun input () : Int {
+    println("----------------------------------------------------------")
     println("Ведите число от 1 до 6 с выбором типа проема:")
 val scanner = Scanner(System.`in`)
     val number = scanner.nextInt()
-    if (number >= 1 && number <= 6) println("Вы выбрали категорию $number")
-    else println("Такой категории не существует")
+    var text = ""
+    when (number){
+        1 -> text = chooseOpeningType().one
+        2 -> text = chooseOpeningType().two
+        3 -> text = chooseOpeningType().three
+        4 -> text = chooseOpeningType().four
+        5 -> text = chooseOpeningType().five
+        6 -> text = chooseOpeningType().six
+    }
+    println("Вы выбрали категорию $text")
     return number
 }
 fun inputWindowSize () : Int {
